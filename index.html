@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>極簡圖片壓縮工具</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>圖片壓縮工具</h1>
+      <p class="subtitle">所有圖片皆在您的瀏覽器本機處理，不會上傳至伺服器</p>
+    </header>
+
+    <!-- 拖曳 / 點擊上傳區 -->
+    <div id="drop-zone" class="drop-zone">
+      <div class="drop-icon">☁️</div>
+      <p class="drop-text">把圖片拖曳到這裡，或<strong>點擊選擇檔案</strong></p>
+      <p class="drop-hint">支援 JPG、PNG、WebP</p>
+    </div>
+    <input type="file" id="upload" accept="image/*" hidden>
+
+    <!-- 設定區 -->
+    <div id="controls" class="controls hidden">
+      <div class="control-group">
+        <label for="quality">
+          壓縮畫質：<strong id="quality-value">70</strong>%
+        </label>
+        <input type="range" id="quality" min="10" max="100" value="70">
+      </div>
+
+      <div class="control-group">
+        <label for="format">輸出格式</label>
+        <select id="format">
+          <option value="image/webp">WebP（體積最小，推薦）</option>
+          <option value="image/jpeg">JPG（相容性最高）</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 結果顯示與下載區 -->
+    <div id="result" class="result hidden">
+      <div class="stats">
+        <div class="stat-box">
+          <span class="stat-label">原始大小</span>
+          <strong id="original-size">-</strong>
+        </div>
+        <div class="stat-arrow">→</div>
+        <div class="stat-box">
+          <span class="stat-label">壓縮後</span>
+          <strong id="compressed-size">-</strong>
+        </div>
+        <div class="stat-badge" id="saved-badge">-</div>
+      </div>
+
+      <a id="download-btn" class="download-btn" download>下載壓縮後的圖片</a>
+
+      <div class="preview-wrapper">
+        <img id="preview" alt="壓縮預覽圖">
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
